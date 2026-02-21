@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Strength Checker</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Dark/Light Mode Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+        <span class="toggle-icon">🌙</span>
+    </button>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="password-card">
+            <!-- Header -->
+            <div class="card-header">
+                <h1>🔐 Password Strength Checker</h1>
+                <p>Check your password security level</p>
+            </div>
+
+            <!-- Password Input Section -->
+            <div class="input-section">
+                <label for="password">Enter Password</label>
+                <div class="password-input-wrapper">
+                    <input 
+                        type="password" 
+                        id="password" 
+                        placeholder="Type your password..."
+                        autocomplete="off"
+                    >
+                    <button class="toggle-password" id="togglePassword" aria-label="Show/hide password">
+                        <span class="eye-icon">👁️</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Strength Meter Section -->
+            <div class="strength-meter-section">
+                <div class="strength-header">
+                    <span>Password Strength</span>
+                    <span class="strength-percentage" id="strengthPercentage">0%</span>
+                </div>
+                <div class="strength-meter">
+                    <div class="strength-bar" id="strengthBar"></div>
+                </div>
+                <div class="strength-label" id="strengthLabel">
+                    <span class="label-text">Enter a password</span>
+                </div>
+            </div>
+
+            <!-- Character Requirements -->
+            <div class="requirements-section">
+                <h3>Character Requirements</h3>
+                <div class="requirements-grid">
+                    <div class="requirement" id="reqLength">
+                        <span class="requirement-icon">❌</span>
+                        <span>Minimum 8 characters</span>
+                    </div>
+                    <div class="requirement" id="reqUppercase">
+                        <span class="requirement-icon">❌</span>
+                        <span>At least 1 uppercase letter</span>
+                    </div>
+                    <div class="requirement" id="reqLowercase">
+                        <span class="requirement-icon">❌</span>
+                        <span>At least 1 lowercase letter</span>
+                    </div>
+                    <div class="requirement" id="reqNumber">
+                        <span class="requirement-icon">❌</span>
+                        <span>At least 1 number</span>
+                    </div>
+                    <div class="requirement" id="reqSpecial">
+                        <span class="requirement-icon">❌</span>
+                        <span>At least 1 special character</span>
+                    </div>
+                    <div class="requirement" id="reqNoPattern">
+                        <span class="requirement-icon">❌</span>
+                        <span>No common patterns</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suggestions Section -->
+            <div class="suggestions-section">
+                <h3>💡 Suggestions to Improve</h3>
+                <ul class="suggestions-list" id="suggestionsList">
+                    <li>Enter a password to get suggestions</li>
+                </ul>
+            </div>
+
+            <!-- Generated Password Section -->
+            <div class="generated-password-section">
+                <h3>🔑 Generate Strong Password</h3>
+                <div class="generated-password-display">
+                    <input 
+                        type="text" 
+                        id="generatedPassword" 
+                        placeholder="Click generate..."
+                        readonly
+                    >
+                    <button class="copy-btn" id="copyPassword" aria-label="Copy password">
+                        📋
+                    </button>
+                    <button class="generate-btn" id="generatePassword">
+                        Generate
+                    </button>
+                </div>
+                <div class="copy-message" id="copyMessage">Password copied!</div>
+            </div>
+
+            <!-- Breach Check Section -->
+            <div class="breach-check-section">
+                <h3>🛡️ Check if Password Was Breached</h3>
+                <p class="breach-info">Using Have I Been Pwned API (k-Anonymity model)</p>
+                <button class="breach-check-btn" id="breachCheckBtn">
+                    Check Password
+                </button>
+                <div class="breach-result" id="breachResult">
+                    <span class="breach-status"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>Password security is important. Always use unique, strong passwords for each account.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
